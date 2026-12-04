@@ -183,6 +183,28 @@ footer{background:#080808;color:#f4efe7;padding:44px 7% 24px}.footer-top{display
 .about-photo .artist-photo{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 38%;position:relative;z-index:1;filter:grayscale(1) contrast(1.03);transition:filter .7s ease,transform .8s ease;}
 .about-photo:hover .artist-photo{filter:grayscale(0) contrast(1.02);transform:scale(1.018);}
 
+/* Artist portrait: preserve the original uploaded colours; no hover colour transition */
+.about-photo .artist-photo{filter:none!important;transition:none!important;transform:none!important;}
+.about-photo:hover .artist-photo{filter:none!important;transform:none!important;}
+
+/* FINAL FIX: keep every artwork and portrait in its original source colour.
+   No grayscale-to-colour reveal on hover, focus, or click. */
+.hero-image,
+.hero-media:hover .hero-image,
+.hero-frame:hover .hero-image,
+.art-card .art-image-wrap img,
+.art-card:hover .art-image-wrap img,
+.art-card:focus-within .art-image-wrap img,
+.story-tile img,
+.story-tile:hover img,
+.story-tile:focus-within img {
+  filter: none !important;
+}
+.hero-image,
+.art-card .art-image-wrap img,
+.story-tile img {
+  transition: transform .8s ease !important;
+}
 </style>
 </head>
 <body>
